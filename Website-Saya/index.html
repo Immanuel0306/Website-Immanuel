@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Immanuel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+
+    <style>
+        /* ============================= */
+        /*         DESIGN TOKENS         */
+        /* ============================= */
+        :root {
+            --color-primary: #4f46e5;
+            --color-primary-hover: #6366f1;
+            --color-primary-light: #c7d2fe;
+
+            --color-bg: #ffffff;
+            --color-bg-soft: #f7f7f9;
+            --color-surface: #f2f3f5;
+            --color-surface-alt: #e5e7eb;
+
+            --color-text: #1e1e1f;
+            --color-text-light: #6b7280;
+
+            --color-border: #d4d4d8;
+        }
+
+        /* ============================= */
+        /*           DARK MODE           */
+        /* ============================= */
+        .dark {
+            --color-primary: #818cf8;
+            --color-primary-hover: #a5b4fc;
+            --color-primary-light: #c7d2fe;
+
+            --color-bg: #0f172a;
+            --color-bg-soft: #1e293b;
+            --color-surface: #1e293b;
+            --color-surface-alt: #334155;
+
+            --color-text: #f1f5f9;
+            --color-text-light: #94a3b8;
+
+            --color-border: #475569;
+        }
+
+        /* ============================= */
+        /*           GLOBAL UI           */
+        /* ============================= */
+        body {
+            background: var(--color-bg);
+            color: var(--color-text);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        /* Semua teks default */
+        p,
+        span,
+        small,
+        li,
+        label {
+            color: var(--color-text);
+        }
+
+        a {
+            color: var(--color-primary);
+        }
+
+        a:hover {
+            color: var(--color-primary-hover);
+        }
+
+        /* Bootstrap Muted Fix */
+        .text-muted {
+            color: var(--color-text-light) !important;
+        }
+
+        /* Buttons */
+        .btn-toggle-dark {
+            border: 1px solid var(--color-border);
+            background: var(--color-surface);
+            color: var(--color-text);
+            border-radius: 8px;
+            padding: 6px 12px;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-hover);
+            border-color: var(--color-primary-hover);
+        }
+
+        section {
+            padding: 90px 0;
+        }
+
+        .card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+        }
+
+        .card-title,
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            color: var(--color-text);
+        }
+
+        .card-text {
+            color: var(--color-text-light);
+        }
+
+        /* ============================= */
+        /*            TIMELINE           */
+        /* ============================= */
+        .timeline {
+            list-style: none;
+            padding-left: 0;
+            border-left: 3px solid var(--color-border);
+            margin-left: 20px;
+        }
+
+        .timeline li {
+            margin-bottom: 25px;
+            padding-left: 15px;
+            position: relative;
+            color: var(--color-text);
+        }
+
+        .timeline li::before {
+            content: "";
+            width: 14px;
+            height: 14px;
+            background: var(--color-primary);
+            border-radius: 50%;
+            position: absolute;
+            left: -9px;
+            top: 3px;
+        }
+
+        /* ============================= */
+        /*     PREMIUM SHRINK NAVBAR     */
+        /* ============================= */
+        .navbar {
+            transition: all 0.35s ease;
+            padding: 20px 0 !important;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.55);
+        }
+
+        /* Dark mode navbar */
+        .dark .navbar {
+            background: rgba(10, 15, 25, 0.75);
+        }
+
+        /* Navbar shrink */
+        .navbar.shrink {
+            padding: 8px 0 !important;
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .dark .navbar.shrink {
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        /* Navbar text */
+        .navbar .nav-link {
+            color: var(--color-text) !important;
+            transition: all 0.3s ease;
+        }
+
+        .navbar .nav-link.active,
+        .navbar .nav-link:hover {
+            color: var(--color-primary) !important;
+        }
+
+        .navbar .nav-link,
+        .navbar .navbar-brand {
+            color: var(--color-text) !important;
+        }
+
+        .navbar .nav-link:hover {
+            color: var(--color-primary) !important;
+        }
+
+
+        /* Shrink font */
+        .navbar.shrink .nav-link {
+            font-size: 0.9rem;
+        }
+
+        .hero-section {
+            background: var(--color-surface-alt);
+        }
+
+        .dark .hero-section {
+            background: var(--color-surface);
+        }
+    </style>
+
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="80" tabindex="0">
+
+    <!-- INI NAVBAR START -->
+    <nav id="mainNav" class="navbar navbar-expand-lg fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Immanuel M</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#Home">Home</a> <!-- -> anchor ke #home -->
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#AboutMe">About Me</a> <!-- contoh section about -->
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#MyProject">My Project</a> <!-- -> anchor ke #work -->
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#ContactMe">Contact Me</a> <!-- contoh section contact -->
+                    </li>
+                </ul>
+                <button id="darkModeToggle" class="btn-toggle-dark me-3">🌙</button>
+
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    <!-- INI NAVBAR END -->
+
+    <!-- HERO SECTION START -->
+    <section id="Home" class="py-5">
+        <div id="hero" class="vh-100 d-flex align-items-center justify-content-center text-center">
+            <div data-aos="fade-up">
+                <h1 class="display-4 fw-bold">WELCOME TO MY WEBSITE!!</h1>
+                <p class="lead">THIS WEBSITE CONTAINS MY PORTFOLIO. FEEL FREE TO TAKE A LOOK.</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row align-items-center">
+
+                <!-- Text -->
+                <div class="col-md-7">
+                    <h1 class="display-4 fw-bold">Hi, I'm Immanuel</h1>
+                    <p class="lead mt-5" style="max-width: 800px;">
+                        “Hai, saya Immanuel, mahasiswa Teknologi Rekayasa Instrumentasi dan Kontrol yang tertarik pada
+                        sistem kontrol, teknologi industri, dan metode pengukuran berstandar industri. Senang
+                        berkenalan! 🤗”
+                    </p>
+                    <a href="#MyProject" class="btn btn-primary btn-lg mt-3">Lihat Proyek</a>
+                </div>
+
+                <!-- Image -->
+                <div class="col-md-5 text-center">
+                    <img src="foto paskah - Copy.jpg" alt="Profile Image" class="img-fluid rounded-circle shadow">
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- HERO SECTION END -->
+
+    <!-- ABOUT SECTION START -->
+    <section id="AboutMe" class="py-5" style="background: var(--color-bg-soft);">
+        <!-- 1. INTRO -->
+        <div class="container">
+            <div class="row align-items-center">
+
+                <!-- FOTO -->
+                <div class="col-md-6 mb-4" data-aos="fade-right">
+                    <img src="foto paskah - Copy.jpg" class="img-fluid rounded-3 shadow" alt="">
+                </div>
+                <!-- TEKS -->
+                <div class="col-md-6" data-aos="fade-left">
+                    <h2>About Me</h2>
+                    <p class="text-muted" style="line-height: 1.8;">
+                        “Saya Immanuel, mahasiswa Teknologi Rekayasa Instrumentasi dan Kontrol dengan minat pada sistem
+                        kontrol, instrumentasi, dan teknologi industri. Saya berpengalaman mengerjakan proyek terkait
+                        sensor, otomasi dasar, dan pemrograman perangkat kontrol. Fokus saya adalah pengembangan solusi
+                        industrial control dan instrumentasi yang sesuai standar pabrik, dengan penekanan pada presisi,
+                        keandalan, dan efisiensi sistem.”
+                    </p>
+
+                    <a href="CV_Immanuel Marudur Manihuruk(English).pdf" class="btn btn-primary mt-3" download>Download
+                        CV</a>
+                </div>
+
+            </div>
+
+            <!-- 2. SKILLS  -->
+            <h4 class="fw-bold mb-3">Technical Skills</h4>
+            <div class="row mb-5">
+
+                <!-- Skill Bars -->
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <p class="mb-1 fw-semibold">Control System</p>
+                    <div class="progress mb-3">
+                        <div class="progress-bar" style="width: 80%; background: var(--color-primary);">80%</div>
+                    </div>
+
+                    <p class="mb-1 fw-semibold">Instrumentation</p>
+                    <div class="progress mb-3">
+                        <div class="progress-bar" style="width: 75%; background: var(--color-primary);">75%</div>
+                    </div>
+
+                    <p class="mb-1 fw-semibold">Sensor Technology</p>
+                    <div class="progress mb-3">
+                        <div class="progress-bar" style="width: 70%; background: var(--color-primary);">70%</div>
+                    </div>
+                </div>
+
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <p class="mb-1 fw-semibold">Microcontroller</p>
+                    <div class="progress mb-3">
+                        <div class="progress-bar" style="width: 65%; background: var(--color-primary);">65%</div>
+                    </div>
+
+                    <p class="mb-1 fw-semibold">Troubleshooting</p>
+                    <div class="progress mb-3">
+                        <div class="progress-bar" style="width: 85%; background: var(--color-primary);">85%</div>
+                    </div>
+
+                    <p class="mb-1 fw-semibold">Basic Automation</p>
+                    <div class="progress mb-3">
+                        <div class="progress-bar" style="width: 60%; background: var(--color-primary);">60%</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 3. TIMELINE -->
+            <h4 class="fw-bold mb-4">Education & Experience</h4>
+            <ul class="timeline">
+
+                <li data-aos="fade-up" data-aos-delay="100">
+                    <span class="fw-bold">2023 - Present</span>
+                    <p class="mb-1">Mahasiswa Teknologi Rekayasa Instrumentasi dan Kontrol</p>
+                    <small class="text-muted">Universitas Gadjah Mada</small>
+                </li>
+
+                <li data-aos="fade-up" data-aos-delay="200">
+                    <span class="fw-bold">2022</span>
+                    <p class="mb-1">Project Mini - Sensor Monitoring & Kontrol</p>
+                    <small class="text-muted">Proyek pribadi</small>
+                </li>
+
+                <li data-aos="fade-up" data-aos-delay="300">
+                    <span class="fw-bold">2021</span>
+                    <p class="mb-1">Kegiatan Laboratorium Instrumentasi</p>
+                    <small class="text-muted">Sekolah / Komunitas</small>
+                </li>
+
+            </ul>
+
+            <!-- 4. CERTIFICATE CAROUSEL -->
+            <h4 class="fw-bold mt-5 mb-4">Certificates</h4>
+
+            <div id="certCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+                <div class="carousel-inner active">
+
+                    <div class="carousel-item text-center" style="background: var(--color-bg-soft);">
+                        <img src="foto paskah - Copy.jpg" class="d-block w-75 mx-auto rounded shadow">
+                    </div>
+
+                    <div class="carousel-item text-center" style="background: var(--color-bg-soft);">
+                        <img src="foto paskah - Copy.jpg" class="d-block w-75 mx-auto rounded shadow">
+                    </div>
+
+                    <div class="carousel-item text-center" style="background: var(--color-bg-soft);">
+                        <img src="foto paskah - Copy.jpg" class="d-block w-75 mx-auto rounded shadow">
+                    </div>
+
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#certCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+
+                <button class="carousel-control-next" type="button" data-bs-target="#certCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+
+            <!-- 5. QUICK STATS -->
+            <div class="row text-center mt-5">
+                <div class="col-md-3 col-6 mb-4" data-aos="zoom-out" data-aos-delay="100">
+                    <h2 class="fw-bold" style="color: var(--color-primary);">+5</h2>
+                    <p class="text-muted" style="color: var(--color-text-light) !important;">Projects</p>
+                </div>
+                <div class="col-md-3 col-6 mb-4" data-aos="zoom-out" data-aos-delay="100">
+                    <h2 class="fw-bold" style="color: var(--color-primary);">+5</h2>
+                    <p class="text-muted" style="color: var(--color-text-light) !important;">Tools Used</p>
+                </div>
+                <div class="col-md-3 col-6 mb-4" data-aos="zoom-out" data-aos-delay="100">
+                    <h2 class="fw-bold" style="color: var(--color-primary);">+5</h2>
+                    <p class="text-muted" style="color: var(--color-text-light) !important;">Certificates</p>
+                </div>
+                <div class="col-md-3 col-6 mb-4" data-aos="zoom-out" data-aos-delay="100">
+                    <h2 class="fw-bold" style="color: var(--color-primary);">+5</h2>
+                    <p class="text-muted" style="color: var(--color-text-light) !important;">Year Experience</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- ABOUT SECTION END -->
+
+    <!-- List Project -->
+     
+
+    <!-- List Project END -->
+
+
+    <!-- WORK SECTION START -->
+    <section id="MyProject" class="py-5 ">
+        <div class="container">
+            <h2 class="mb-5 text-center" data-aos="fade-up">My Project</h2>
+
+            <div class="row g-4">
+
+                <div class="col-md-4" data-aos="zoom-in">
+                    <div class="card shadow-sm">
+                        <img src="foto paskah - Copy.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <h5 class="card-title">Project 1</h5>
+                            <p class="card-text">Deskripsi singkat project.</p>
+                            <a href="#" class="btn btn-primary">Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="150">
+                    <div class="card shadow-sm">
+                        <img src="foto paskah - Copy.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <h5 class="card-title">Project 2</h5>
+                            <p class="card-text">Deskripsi singkat project.</p>
+                            <a href="#" class="btn btn-primary">Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="card shadow-sm">
+                        <img src="foto paskah - Copy.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <h5 class="card-title">Project 3</h5>
+                            <p class="card-text">Deskripsi singkat project.</p>
+                            <a href="#" class="btn btn-primary">Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="card shadow-sm">
+                        <img src="foto paskah - Copy.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <h5 class="card-title">Project 3</h5>
+                            <p class="card-text">Deskripsi singkat project.</p>
+                            <a href="#" class="btn btn-primary">Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="card shadow-sm">
+                        <img src="foto paskah - Copy.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <h5 class="card-title">Project 3</h5>
+                            <p class="card-text">Deskripsi singkat project.</p>
+                            <a href="#" class="btn btn-primary">Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="card shadow-sm">
+                        <img src="foto paskah - Copy.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <h5 class="card-title">Project 3</h5>
+                            <p class="card-text">Deskripsi singkat project.</p>
+                            <a href="#" class="btn btn-primary">Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="card shadow-sm">
+                        <img src="foto paskah - Copy.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <h5 class="card-title">Project 3</h5>
+                            <p class="card-text">Deskripsi singkat project.</p>
+                            <a href="#" class="btn btn-primary">Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="card shadow-sm">
+                        <img src="foto paskah - Copy.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <h5 class="card-title">Project 3</h5>
+                            <p class="card-text">Deskripsi singkat project.</p>
+                            <a href="#" class="btn btn-primary">Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="card shadow-sm">
+                        <img src="foto paskah - Copy.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <h5 class="card-title">Project 3</h5>
+                            <p class="card-text">Deskripsi singkat project.</p>
+                            <a href="#" class="btn btn-primary">Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="card shadow-sm">
+                        <img src="foto paskah - Copy.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <h5 class="card-title">Project 3</h5>
+                            <p class="card-text">Deskripsi singkat project.</p>
+                            <a href="#" class="btn btn-primary">Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="card shadow-sm">
+                        <img src="foto paskah - Copy.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <h5 class="card-title">Project 3</h5>
+                            <p class="card-text">Deskripsi singkat project.</p>
+                            <a href="#" class="btn btn-primary">Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="card shadow-sm">
+                        <img src="foto paskah - Copy.jpg" class="card-img-top" alt="">
+                        <div class="card-body">
+                            <h5 class="card-title">Project 3</h5>
+                            <p class="card-text">Deskripsi singkat project.</p>
+                            <a href="#" class="btn btn-primary">Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- WORK SECTION END -->
+
+    <!-- CONTACT SECTION -->
+    <section id="ContactMe" class="py-5" style="background: var(--color-bg-soft);">
+        <div class="container">
+            <h3 class="fw-bold mb-3">Contact</h3>
+            <p class="text-muted">Email: immanuelmanihuruk03@gmail.com • LinkedIn:
+                https://www.linkedin.com/in/immanuel-marudur-manihuruk-b303152b7/ • GitHub</p>
+        </div>
+    </section>
+    <!-- CONTACT SECTION END -->
+
+    <!-- \JavaScript Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <!-- INI SHRINK NAVBAR -->
+    <script>
+        document.addEventListener("scroll", function () {
+            const navbar = document.querySelector(".navbar");
+            if (window.scrollY > 80) {
+                navbar.classList.add("shrink");
+            } else {
+                navbar.classList.remove("shrink");
+            }
+        });
+    </script>
+    <!-- INI SHRINK NAVBAR END -->
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,      // lama animasi
+            easing: "ease-out-cubic",
+            once: false,          // animasi berulang
+            offset: 100          // jarak trigger animasi dari bawah layar
+        });
+    </script>
+
+    <!-- ScrollSpy -->
+    <script>
+        const scrollSpy = new bootstrap.ScrollSpy(document.body, {
+            target: '#mainNav',
+            offset: 80
+        });
+    </script>
+
+    <!-- JS DARK MODE -->
+    <script>
+        const toggleBtn = document.getElementById("darkModeToggle");
+        const body = document.body;
+
+
+        // Load preference
+        if (localStorage.getItem("theme") === "dark") {
+            body.classList.add("dark");
+            toggleBtn.textContent = "☀️";
+        }
+
+
+        toggleBtn.addEventListener("click", () => {
+            body.classList.toggle("dark");
+
+
+            if (body.classList.contains("dark")) {
+                localStorage.setItem("theme", "dark");
+                toggleBtn.textContent = "☀️";
+            } else {
+                localStorage.setItem("theme", "light");
+                toggleBtn.textContent = "🌙";
+            }
+        });
+    </script>
+
+
+</body>
+
+</html>
